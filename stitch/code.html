@@ -1,0 +1,348 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>김민준 | Full-stack Developer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed": "#1a1c1f",
+                "on-tertiary": "#ffffff",
+                "tertiary": "#000000",
+                "primary-fixed-dim": "#c6c6ca",
+                "on-primary-container": "#838487",
+                "on-secondary-container": "#efefff",
+                "secondary": "#0040e0",
+                "surface-bright": "#f8f9ff",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#43474d",
+                "secondary-container": "#2e5bff",
+                "on-background": "#0b1c30",
+                "on-tertiary-fixed": "#181c21",
+                "tertiary-fixed-dim": "#c3c6ce",
+                "on-surface": "#0b1c30",
+                "primary-fixed": "#e2e2e6",
+                "on-surface-variant": "#45474a",
+                "tertiary-fixed": "#dfe2ea",
+                "on-error-container": "#93000a",
+                "surface-tint": "#5d5e62",
+                "surface-variant": "#d3e4fe",
+                "surface-container": "#e5eeff",
+                "inverse-primary": "#c6c6ca",
+                "surface-container-highest": "#d3e4fe",
+                "inverse-on-surface": "#eaf1ff",
+                "surface-container-low": "#eff4ff",
+                "outline-variant": "#c6c6ca",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed-variant": "#0035be",
+                "primary-container": "#1a1c1f",
+                "error": "#ba1a1a",
+                "secondary-fixed-dim": "#b8c3ff",
+                "on-secondary": "#ffffff",
+                "surface": "#f8f9ff",
+                "on-secondary-fixed": "#001356",
+                "on-primary-fixed-variant": "#45474a",
+                "inverse-surface": "#213145",
+                "surface-dim": "#cbdbf5",
+                "on-error": "#ffffff",
+                "surface-container-high": "#dce9ff",
+                "primary": "#000000",
+                "on-tertiary-container": "#80848b",
+                "outline": "#76777b",
+                "tertiary-container": "#181c21",
+                "on-primary": "#ffffff",
+                "background": "#f8f9ff",
+                "secondary-fixed": "#dde1ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "base": "8px",
+                "margin-mobile": "24px",
+                "section-gap-mobile": "80px",
+                "section-gap-desktop": "160px",
+                "gutter": "32px",
+                "container-max": "1200px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Manrope"],
+                "display-lg-mobile": ["Manrope"],
+                "display-lg": ["Manrope"],
+                "body-lg": ["Manrope"],
+                "headline-md": ["Manrope"],
+                "label-md": ["Manrope"],
+                "body-md": ["Manrope"],
+                "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "display-lg-mobile": ["48px", {"lineHeight": "1.15", "letterSpacing": "-0.03em", "fontWeight": "800"}],
+                "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-lg": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-secondary/20">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 z-50">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-gutter py-4">
+<div class="font-headline-md text-headline-md font-bold text-primary">Minjun.dev</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-secondary font-bold font-body-md text-body-md transition-colors" href="#work">프로젝트</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors" href="#tech">기술 스택</a><a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors" href="#education">학력</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors" href="#about">소개</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors" href="#contact">연락처</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 font-label-md text-label-md hover:bg-secondary transition-colors duration-300">
+                이력서 다운로드
+            </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="min-h-[70vh] flex flex-col justify-center items-center px-margin-mobile max-w-container-max mx-auto mb-section-gap-mobile md:mb-section-gap-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full reveal active">
+<div class="order-2 md:order-1">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container shadow-xl">
+<img alt="김민준 프로필 사진" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1EVsoRcNmrBZH1kwCYPoTJgHRs8oiQszT-Lae8uArToeL6eESEmDrwA0o7nTWyG7mCX1smxQS5Roqtdui80mw1daydywGVm9zkrrdnzCWFTsPoDJYmT_LADhXC3noQWeQcDAymSSx8C1YcWqVX8-LFAgHDMjBeJNWk1ZWGGzlG23FLCfB4A1jvN8C3Mtyan5rhs_VbOO7Ih0HQv9mSw3OczWnS3aKhVB4yaZQbfwetr640HSlOAh_W41RLnYCXJatRsbdEroH4p0">
+</div>
+</div>
+<div class="order-1 md:order-2 flex flex-col items-start text-left">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-[0.2em] mb-4 block">Full-stack Developer &amp; Technical Architect</span>
+<h1 class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-primary mb-6">
+                    안녕하세요, <br class="hidden md:block">개발자 <span class="text-secondary">김민준</span>입니다.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                    복잡한 문제를 단순하고 효율적인 코드로 해결하는 것을 즐깁니다. 사용자 중심의 기술 스택을 활용하여 확장 가능한 서비스를 구축합니다.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<a class="bg-primary text-on-primary px-10 py-4 font-label-md text-label-md text-center hover:bg-secondary transition-all duration-300 hover:scale-105" href="#work">
+                        프로젝트 보기
+                    </a>
+<a class="border border-primary text-primary px-10 py-4 font-label-md text-label-md text-center hover:bg-surface-container-low transition-all duration-300" href="#contact">
+                        연락하기
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Mastery Section -->
+<section class="bg-surface-container-low py-24 mb-section-gap-mobile md:mb-section-gap-desktop" id="tech">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+<div class="mb-16 reveal active">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">기술 스택</h2>
+<div class="w-24 h-1 bg-secondary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal active">
+<!-- Frontend -->
+<div class="bg-surface p-8 border border-outline-variant/30 rounded-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">devices</span>
+<h3 class="font-headline-md text-headline-md text-primary">Frontend</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">React / Next.js</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Expert</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">TypeScript</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Expert</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">Tailwind CSS</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Advanced</span>
+</li>
+</ul>
+</div>
+<!-- Backend -->
+<div class="bg-surface p-8 border border-outline-variant/30 rounded-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">database</span>
+<h3 class="font-headline-md text-headline-md text-primary">Backend</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">Spring Boot</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Expert</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">Node.js</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Advanced</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">PostgreSQL / Redis</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Advanced</span>
+</li>
+</ul>
+</div>
+<!-- Infrastructure -->
+<div class="bg-surface p-8 border border-outline-variant/30 rounded-xl">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">cloud</span>
+<h3 class="font-headline-md text-headline-md text-primary">Infra &amp; DevOps</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">AWS (EC2, S3, RDS)</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Advanced</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">Docker / K8s</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Intermediate</span>
+</li>
+<li class="flex items-center justify-between">
+<span class="font-body-md text-on-surface-variant">CI/CD (GitHub Actions)</span>
+<span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Advanced</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter mb-section-gap-mobile md:mb-section-gap-desktop" id="work">
+<div class="mb-16 reveal active">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">주요 프로젝트</h2>
+<div class="w-24 h-1 bg-secondary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group cursor-pointer reveal active">
+<div class="overflow-hidden mb-6 bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="aspect-[16:9] bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBnxYASiXxMwp21Ldrz_s-Uej3MIhSnRdFgwKAYrSGv5wZp7xKl-2uIqeo-NuI9qAHaE1lJRSdrvJ4KYUpAtIyPklPGAhTj3iZGBSx_FEtqgxZYrvDyQDd0Ls5KWdbQ3Lm618kKYued-9PwZy0fwG4VxJ41GWfzvKD_LlO50pLKNn5HzoTqVrPBxMVHRGcCzUjjpCnjIUPST8WE0dNONPI1HrvmNdV8knVD4zMJrKr4TMEh9vof31cp7xQ9qH9hTxbO5DlOSw_1q4')">
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase tracking-wider">Fintech</span>
+<span class="bg-surface-container-low px-3 py-1 font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider">React</span>
+<span class="bg-surface-container-low px-3 py-1 font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider">Spring Boot</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">에테리얼 뱅킹 시스템</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">자산 관리 플랫폼의 디지털 전환 프로젝트. 마이크로서비스 아키텍처를 도입하여 대규모 트래픽 처리를 최적화했습니다.</p>
+</div>
+<!-- Project 2 -->
+<div class="group cursor-pointer reveal active">
+<div class="overflow-hidden mb-6 bg-surface-container rounded-xl border border-outline-variant/30">
+<div class="aspect-[16:9] bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAC3qXg31wCp_zQRbWrKNh-Ov7pTDPWcJO9pNbd2wI4KYXjl4qCBNpsw5qW9EhKys5dcI7i-gpyE0sUy74NBAnn0KZTgY6e8z0bRx49RgbImWnOpds440NUs5imdf0zpzsq7tIiK4AW_Lanr34oBKyVBMabEDRlqOOCyOD0FzIDijYGuBePhgK6bqeO1X7XOGtrPhnPJFDREfxBF_cKde_sHvNlBxs6BkW00CXaGdDLC3I_XBnds6FgRqHIRroNzABuht8yaPrnbg4')">
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary text-on-primary px-3 py-1 font-label-md text-[10px] uppercase tracking-wider">IoT / Smart Home</span>
+<span class="bg-surface-container-low px-3 py-1 font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider">Next.js</span>
+<span class="bg-surface-container-low px-3 py-1 font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider">AWS IoT</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">해비타트 OS 대시보드</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">실시간 스마트 홈 제어를 위한 통합 대시보드. WebSocket을 활용한 실시간 데이터 동기화와 직관적인 인터페이스를 구현했습니다.</p>
+</div>
+</div>
+</section><section class="max-w-container-max mx-auto px-margin-mobile md:px-gutter mb-section-gap-mobile md:mb-section-gap-desktop" id="education"><div class="mb-16 reveal active"><h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-4">학력 및 자격</h2><div class="w-24 h-1 bg-secondary"></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal active"><div class="bg-surface p-8 border border-outline-variant/30 rounded-xl"><div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-secondary">school</span><h3 class="font-headline-md text-headline-md text-primary">학력</h3></div><div class="space-y-6"><div><div class="flex justify-between items-start mb-1"><h4 class="font-bold text-primary">한국대학교</h4><span class="text-label-md text-on-surface-variant">2012 - 2016</span></div><p class="text-body-md text-on-surface-variant">컴퓨터공학 학사 졸업</p></div><div><div class="flex justify-between items-start mb-1"><h4 class="font-bold text-primary">코드스테이츠</h4><span class="text-label-md text-on-surface-variant">2016</span></div><p class="text-body-md text-on-surface-variant">풀스택 개발자 부트캠프 수료</p></div></div></div><div class="bg-surface p-8 border border-outline-variant/30 rounded-xl"><div class="flex items-center gap-3 mb-6"><span class="material-symbols-outlined text-secondary">workspace_premium</span><h3 class="font-headline-md text-headline-md text-primary">자격증</h3></div><ul class="space-y-4"><li class="flex items-center justify-between"><span class="font-body-md text-on-surface-variant">정보처리기사</span><span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">KISA</span></li><li class="flex items-center justify-between"><span class="font-body-md text-on-surface-variant">AWS Certified Solutions Architect</span><span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">Associate</span></li><li class="flex items-center justify-between"><span class="font-body-md text-on-surface-variant">SQL 개발자 (SQLD)</span><span class="bg-secondary/10 text-secondary text-[10px] px-2 py-0.5 font-bold uppercase">KDATA</span></li></ul></div></div></section>
+<!-- About Section -->
+
+<!-- Contact Section -->
+<section class="bg-primary py-24 text-center" id="contact">
+<div class="max-w-container-max mx-auto px-margin-mobile reveal active">
+<h2 class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-on-primary mb-12">함께 혁신을 만들어갈 파트너를 찾습니다.</h2>
+<div class="flex flex-col items-center gap-8">
+<a class="font-headline-md text-headline-md text-on-primary border-b-2 border-secondary pb-2 hover:text-secondary transition-colors duration-300" href="mailto:minjun@dev.com">
+                    minjun@dev.com
+                </a>
+<div class="flex gap-10 mt-8">
+<a class="text-on-primary hover:text-secondary transition-colors" href="#">
+<span class="font-label-md text-label-md uppercase tracking-widest">LinkedIn</span>
+</a>
+<a class="text-on-primary hover:text-secondary transition-colors" href="#">
+<span class="font-label-md text-label-md uppercase tracking-widest">GitHub</span>
+</a>
+<a class="text-on-primary hover:text-secondary transition-colors" href="#">
+<span class="font-label-md text-label-md uppercase tracking-widest">Blog</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface border-t border-outline-variant/30 w-full">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-gutter py-12 gap-base">
+<div class="font-headline-md text-headline-md font-bold text-primary">Minjun.dev</div>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 Kim Minjun. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md transition-colors" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md transition-colors" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md transition-colors" href="#">RSS</a>
+</div>
+</div>
+</footer>
+<script>
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+
+    window.addEventListener("scroll", reveal);
+    reveal();
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId !== '#') {
+                e.preventDefault();
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+
+</body></html>
