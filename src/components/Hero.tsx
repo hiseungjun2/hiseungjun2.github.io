@@ -1,19 +1,41 @@
+import { useState } from 'react';
 import { portfolioConfig } from '../config/portfolio';
 import { smoothScrollTo } from '../utils/scroll';
+import { copyToClipboard } from '../utils/clipboard';
 
-export default function Hero() {
+interface HeroProps {
+  onOpenContact: () => void;
+}
+
+export default function Hero({ onOpenContact }: HeroProps) {
   const { name, role, description, profileImageUrl } = portfolioConfig.hero;
+  const { email, socials } = portfolioConfig.contact;
+  const [copied, setCopied] = useState(false);
+
   const currentJob = portfolioConfig.experience[0];
   const careerYears = Math.max(1, new Date().getFullYear() - 2019);
   const coreSkills = portfolioConfig.techStack
     .flatMap((category) => category.skills)
     .slice(0, 5);
+  const validSocials = socials.filter(
+    (link) => link.href && link.href.trim() !== '' && link.href.trim() !== '#'
+  );
 
   const handleCtaScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
       smoothScrollTo(targetElement, 700, 84);
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    const ok = await copyToClipboard(email);
+    if (ok) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } else {
+      onOpenContact();
     }
   };
 
@@ -47,13 +69,14 @@ export default function Hero() {
               <span>주요 프로젝트 보기</span>
               <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
             </a>
-            <a
-              href="#contact"
-              onClick={(e) => handleCtaScroll(e, 'contact')}
-              className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary text-primary px-7 py-3.5 rounded-lg text-sm font-semibold transition-colors duration-200 w-full sm:w-auto"
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="inline-flex items-center justify-center gap-2 bg-surface-container-lowest border border-outline-variant/50 hover:border-primary text-primary px-7 py-3.5 rounded-lg text-sm font-semibold transition-colors duration-200 w-full sm:w-auto cursor-pointer"
             >
-              <span>연락하기</span>
-            </a>
+              <span className="material-symbols-outlined text-[18px]">mail</span>
+              <span>이메일 보내기</span>
+            </button>
           </div>
         </div>
 
@@ -103,7 +126,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="pt-6">
+            <div className="py-6 border-b border-outline-variant/20">
               <span className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-3">
                 Core Tech &amp; Focus
               </span>
@@ -117,6 +140,56 @@ export default function Hero() {
                   </span>
                 ))}
               </div>
+            </div>
+
+            {/* Integrated Contact Block */}
+            <div className="pt-5">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-2.5">
+                Contact
+              </span>
+              <div className="flex items-center justify-between gap-2 p-3 rounded-lg bg-surface border border-outline-variant/20">
+                <button
+                  type="button"
+                  onClick={onOpenContact}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-secondary transition-colors min-w-0 text-left cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[17px] text-secondary shrink-0">
+                    mail
+                  </span>
+                  <span className="truncate">{email}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="이메일 주소 복사"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
+                    copied
+                      ? 'bg-secondary border-secondary text-on-secondary'
+                      : 'bg-surface-container-lowest border-outline-variant/30 hover:border-secondary/50 text-on-surface-variant hover:text-secondary'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[14px]">
+                    {copied ? 'check' : 'content_copy'}
+                  </span>
+                  <span>{copied ? '복사됨' : '복사'}</span>
+                </button>
+              </div>
+
+              {validSocials.length > 0 && (
+                <div className="flex flex-wrap gap-3 mt-3">
+                  {validSocials.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-on-surface-variant hover:text-secondary transition-colors"
+                    >
+                      {link.name} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

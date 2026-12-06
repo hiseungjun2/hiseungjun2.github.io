@@ -9,13 +9,17 @@ const NAV_ITEMS = [
   { label: '학력 및 자격', href: '#education', id: 'education' },
 ];
 
-export default function Header() {
+interface HeaderProps {
+  onOpenContact: () => void;
+}
+
+export default function Header({ onOpenContact }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const sectionIds = [...NAV_ITEMS.map((item) => item.id), 'contact'];
+    const sectionIds = NAV_ITEMS.map((item) => item.id);
 
     const handleScrollState = () => {
       const scrollPosition = window.scrollY;
@@ -23,13 +27,6 @@ export default function Header() {
 
       if (scrollPosition < 200) {
         setActiveSection('');
-        return;
-      }
-
-      const viewportBottom = window.innerHeight + scrollPosition;
-      const pageHeight = document.documentElement.scrollHeight;
-      if (viewportBottom >= pageHeight - 40) {
-        setActiveSection('contact');
         return;
       }
 
@@ -108,17 +105,14 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, '#contact')}
-            className={`hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors duration-200 ${
-              activeSection === 'contact'
-                ? 'bg-secondary text-on-secondary'
-                : 'bg-primary text-on-primary hover:bg-secondary'
-            }`}
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm font-semibold bg-primary text-on-primary hover:bg-secondary transition-colors duration-200 cursor-pointer"
           >
+            <span className="material-symbols-outlined text-[16px]">mail</span>
             <span>연락하기</span>
-          </a>
+          </button>
 
           {/* Mobile Menu Button */}
           <button
@@ -156,13 +150,17 @@ export default function Header() {
                 </a>
               );
             })}
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="mt-3 py-3 px-4 rounded-lg bg-primary text-on-primary text-center text-sm font-semibold hover:bg-secondary transition-colors"
+            <button
+              type="button"
+              onClick={() => {
+                setIsMenuOpen(false);
+                onOpenContact();
+              }}
+              className="mt-3 py-3 px-4 rounded-lg bg-primary text-on-primary text-center text-sm font-semibold hover:bg-secondary transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              연락하기
-            </a>
+              <span className="material-symbols-outlined text-[16px]">mail</span>
+              <span>연락하기</span>
+            </button>
           </div>
         </div>
       )}

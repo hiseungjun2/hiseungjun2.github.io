@@ -142,15 +142,32 @@ export const portfolioConfig: PortfolioConfig = {
   projects: [
     {
       title: 'CJ올리브영 글로벌B2B프로덕트 통합 Devops 운영',
-      description: 'CJ올리브영 PB/NB 및 글로벌 사업을 위한 시스템 운영 프로젝트',
+      description: '국내 브랜드 운영 시스템(BOS), 글로벌 B2B 수출 시스템(GBE), 글로벌 주문관리 시스템(GOS)의 기준정보·상품·주문 파트 운영 PL',
       domain: '유통',
       tech: ['Vue', 'Spring Boot'],
       duration: '2025.08 - Present',
       details: [
         {
-          title: '기준정보 및 상품 업무 PL',
+          title: '기준정보 담당 업무 수행',
           items: [
-            '',
+            '브랜드, 채널, 협력사 등 업무 기준정보 관리',
+            'SAP, OCI 등 이기종 DB 와의 인터페이스 연동',
+            'GBE 를 글로벌 기준정보로 마스터로 운영 및 GOS 와 연계',
+          ]
+        },
+        {
+          title: '상품 담당 업무 수행',
+          items: [
+            'PB브랜드 상품 등록 및 승인, 가격변경, 단종 등 라이프사이클 관리',
+            'GBE 와 GOS 간 상품 인터페이스 개발 및 연동',
+          ]
+        },
+        {
+          title: '주문관리 업무 수행',
+          items: [
+            '글로벌 B2C(라쿠텐/큐텐) 및 B2B 채널 주문 수집 및 출고까지 관리하는 시스템',
+            'B2B 주문/출고 프로세스 운영',
+            '외부 시스템(라쿠텐, 큐텐, GMS, SPS(EDI), Lois(미국WMS) 와의 인터페이스 연동',
           ]
         }
       ]
